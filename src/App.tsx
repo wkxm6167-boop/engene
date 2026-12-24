@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { StoreProvider } from './context/StoreContext';
 import { Header } from './components/Header';
@@ -119,6 +119,9 @@ const ProductCardsSection: React.FC = () => {
               <img
                 src={product.image}
                 alt={product.name}
+                onError={(e) => {
+                  e.currentTarget.src = `https://placehold.co/600x800/F6E9E4/5C3A31?text=ENGENE+Bag+${product.id}`;
+                }}
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
               />
               <button
@@ -259,9 +262,9 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <StoreProvider>
-        <BrowserRouter>
+        <HashRouter>
           <AppShell />
-        </BrowserRouter>
+        </HashRouter>
       </StoreProvider>
     </MotionConfig>
   );
